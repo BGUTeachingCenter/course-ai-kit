@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- דוגמה גנרית לסקיל simulations: מבוססת על דפוסי הסימולציות מהפיילוט (ניבוי, משוב מפרש, חזרה לדוגמה). -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ירידה ועלייה באחוזים</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<style>
+  /* צבעים: להחליף לפי course/COURSE.md */
+  :root {
+    --ink: #1e3a5f; --ink-soft: #4a5a6e; --line: #d7dfe9; --soft: #f3f7fc; --card: #fff;
+    --accent: #1e78d6; --accent2: #e07b00; --muted: #8a96a6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font-family: 'Rubik', 'Alef', 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  .sim { max-width: 900px; margin: 0 auto; padding: 12px 14px 16px; }
+  .sim h1 { font-size: 1.3rem; margin: 0 0 2px; font-weight: 800; }
+  .lead { margin: 0 0 12px; color: var(--ink-soft); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 260px; min-width: 0; }
+  .panel { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; }
+  /* פקדים */
+  .ctl { display: block; margin: 6px 0 12px; }
+  .ctl .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+  .ctl output { font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+  .btn { font: inherit; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--ink); color: var(--ink);
+    background: #fff; border-radius: 8px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  .btn:hover { background: var(--soft); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 8px 14px; min-height: 44px; font: inherit; color: var(--ink); cursor: pointer; }
+  .seg button + button { border-inline-start: 1px solid var(--line); }
+  .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .toolbar .spacer { flex: 1; }
+  .chk { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--ink); }
+  /* משוב: תמיד גם במילים, לא רק בצבע */
+  .status { border-radius: 8px; padding: 8px 12px; font-weight: 600; margin-top: 10px; }
+  .status.ok { background: #e8f5ec; color: #1d6b3f; }
+  .status.info { background: #eaf2fb; color: var(--ink); }
+  .status.warn { background: #fff4e0; color: #8a4b00; }
+  .status.bad { background: #fdeaea; color: #a11d1d; }
+  /* נוסחאות ומספרים */
+  .eq { direction: ltr; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .eq .katex { font-size: 1.15em; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .note { font-size: 0.9rem; color: var(--ink-soft); margin: 6px 0 0; }
+  table.res { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.res th, table.res td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: center; }
+  table.res td:first-child, table.res th:first-child { text-align: right; }
+  /* "נסו קודם": מסתיר תוצאות עד שהסטודנט מחליט לבדוק */
+  .hide-res .resv { filter: blur(6px); user-select: none; }
+  .pred { margin-top: 6px; }
+  .pred p { margin: 0 0 6px; font-weight: 700; }
+  table.res td + td { direction: ltr; }
+  .seg button { flex: 1 1 auto; }
+  .big { font-size: 1.6rem; font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+  @media (max-width: 560px) { .sim { padding: 8px 8px 12px; } .sim h1 { font-size: 1.15rem; } }
+</style>
+</head>
+<body>
+<main class="sim" id="app">
+  <h1>ירידה ועלייה באחוזים: למה לא חוזרים להתחלה?</h1>
+  <p class="lead">מחיר יורד באחוז מסוים, ואחר כך עולה באותו אחוז. האם הוא חוזר למחיר המקורי?</p>
+
+  <div class="toolbar">
+    <button class="btn" id="reset" type="button">חזרה לדוגמה: 100 ₪, −20% ואז +20%</button>
+    <button class="btn" id="swap" type="button">החלפת סדר השינויים</button>
+  </div>
+
+  <div class="row">
+    <div class="diagram" style="flex:1.4 1 340px">
+      <svg id="svg" viewBox="0 0 520 280" role="img" aria-label="עמודות: המחיר בהתחלה, אחרי השינוי הראשון ואחרי השני. קו מקווקו: המחיר ההתחלתי"></svg>
+      <p class="note" style="margin:0 8px 4px">הקו המקווקו: המחיר ההתחלתי.</p>
+    </div>
+    <div class="panel">
+      <label class="ctl"><span class="lab">מחיר התחלתי (₪)<output id="oP"></output></span>
+        <input type="range" id="P" min="10" max="500" step="10" value="100"></label>
+      <label class="ctl"><span class="lab">שינוי ראשון<output id="oA"></output></span>
+        <input type="range" id="A" min="-50" max="50" step="5" value="-20"></label>
+      <label class="ctl"><span class="lab">שינוי שני<output id="oB"></output></span>
+        <input type="range" id="B" min="-50" max="50" step="5" value="20"></label>
+      <p class="note">ערך שלילי = ירידה, חיובי = עלייה.</p>
+    </div>
+  </div>
+
+  <div class="panel pred" id="predBox">
+    <p>לפני שמסתכלים: המחיר הסופי יהיה...</p>
+    <div class="seg" role="group" aria-label="ניבוי">
+      <button type="button" data-p="lt" aria-pressed="false">נמוך מההתחלתי</button>
+      <button type="button" data-p="eq" aria-pressed="false">שווה להתחלתי</button>
+      <button type="button" data-p="gt" aria-pressed="false">גבוה מההתחלתי</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:12px">
+    <table class="res">
+      <tr><th></th><th>שינוי (₪)</th><th>מחיר (₪)</th></tr>
+      <tr><td>התחלה</td><td>—</td><td id="p0"></td></tr>
+      <tr><td>אחרי השינוי הראשון</td><td class="resv" id="d1"></td><td class="resv" id="p1"></td></tr>
+      <tr><td>אחרי השינוי השני</td><td class="resv" id="d2"></td><td class="resv" id="p2"></td></tr>
+    </table>
+    <div class="eq resv" id="eq1"></div>
+    <div class="status info" id="stat" role="status" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const fmt = (v, d = 0) => (Math.abs(v) < 1e-9 ? 0 : v)
+    .toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  const num = v => fmt(v, Number.isInteger(Math.round(v * 100) / 100) ? 0 : 2);   // 96 ולא 96.00
+  const ltr = t => `<bdi dir="ltr">${t}</bdi>`;                                  // בידוד כיוון בתוך טקסט עברי
+  const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%';
+  function tex(el, latex, plain) {
+    if (typeof el === 'string') el = $(el);
+    if (window.katex) { try { katex.render(latex, el, { throwOnError: false }); return; } catch (e) {} }
+    el.textContent = plain || latex;
+  }
+  function status(kind, text) { const s = $('#stat'); s.className = 'status ' + kind; s.innerHTML = text; }  // הטקסט נבנה כאן בקוד, לא מקלט של משתמש
+
+  const DEF = { P: 100, A: -20, B: 20 };
+  let pred = null;           // הניבוי של הסטודנט; עד שנבחר, התוצאות מוסתרות
+
+  function render() {
+    const P = +$('#P').value, A = +$('#A').value, B = +$('#B').value;
+    const a = A / 100, b = B / 100;
+    const p1 = P * (1 + a), p2 = p1 * (1 + b), d1 = p1 - P, d2 = p2 - p1;
+    const f = (1 + a) * (1 + b);
+    $('#oP').textContent = fmt(P); $('#oA').textContent = sgn(A); $('#oB').textContent = sgn(B);
+    $('#app').classList.toggle('hide-res', !pred);
+
+    $('#p0').textContent = num(P);
+    $('#d1').textContent = num(d1); $('#p1').textContent = num(p1);
+    $('#d2').textContent = (d2 > 0 ? '+' : '') + num(d2); $('#p2').textContent = num(p2);
+    const fa = (1 + a).toFixed(2), fb = (1 + b).toFixed(2);
+    tex('#eq1', `${P} \\cdot ${fa} \\cdot ${fb} = ${P} \\cdot ${f.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} = ${num(p2)}`,
+        `${P} · ${fa} · ${fb} = ${num(p2)}`);
+
+    // עמודות
+    const top = Math.max(P, p1, p2) * 1.15, H = 200, Y0 = 240, bw = 90;
+    const xs = [380, 225, 70];                     // מימין לשמאל: התחלה ← ראשון ← שני
+    const vals = [P, p1, p2], labels = ['התחלה', sgn(A), sgn(B)];
+    let g = `<line x1="40" y1="${Y0}" x2="490" y2="${Y0}" stroke="#9aa6b5" stroke-width="2"/>`;
+    const yP = Y0 - H * P / top;
+    g += `<line x1="40" y1="${yP}" x2="490" y2="${yP}" stroke="#1e3a5f" stroke-dasharray="6 4" stroke-width="1.5"/>`;
+    vals.forEach((v, i) => {
+      const h = H * v / top, x = xs[i], hidden = !pred && i > 0;
+      g += hidden
+        ? `<rect x="${x}" y="${Y0 - H * 0.5}" width="${bw}" height="${H * 0.5}" rx="6" fill="#eef1f5" stroke="#b8c2cf" stroke-dasharray="4 3"/>
+           <text x="${x + bw / 2}" y="${Y0 - H * 0.25}" text-anchor="middle" font-size="22" fill="#7d8a9a">?</text>`
+        : `<rect x="${x}" y="${Y0 - h}" width="${bw}" height="${h}" rx="6" fill="${i === 0 ? '#1e3a5f' : '#1e78d6'}"/>
+           <text x="${x + bw / 2}" y="${Y0 - h - 8}" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a5f" direction="ltr">${num(v)}</text>`;
+      g += `<text x="${x + bw / 2}" y="${Y0 + 22}" text-anchor="middle" font-size="14" fill="#4a5a6e" direction="${i ? 'ltr' : 'rtl'}">${labels[i]}</text>`;
+      if (i > 0) g += `<path d="M${xs[i - 1] - 6},${Y0 - 12} L${x + bw + 6},${Y0 - 12}" stroke="#9aa6b5" stroke-width="2" marker-end="url(#ar)"/>`;
+    });
+    g = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#9aa6b5"/></marker></defs>` + g;
+    $('#svg').innerHTML = g;
+
+    // משוב: מפרש, לא רק מספר
+    if (!pred) { status('info', 'בחרו ניבוי כדי לראות את התוצאה.'); return; }
+    const real = Math.abs(p2 - P) < 1e-9 ? 'eq' : (p2 < P ? 'lt' : 'gt');
+    const word = { lt: 'נמוך מהמחיר', eq: 'שווה למחיר', gt: 'גבוה מהמחיר' }[real];
+    let msg = `המחיר הסופי ${word} ההתחלתי (${ltr(num(p2))} ₪). `;
+    if (A !== 0 && B !== 0) {
+      msg += `השינוי הראשון מחושב מ-${num(P)} (${ltr(num(Math.abs(d1)))} ₪), והשני מ-${num(p1)}, מחיר אחר, ולכן הוא ${ltr(num(Math.abs(d2)))} ₪ ולא ${ltr(num(Math.abs(P * b)))} ₪. `;
+    }
+    if (A === -B && A !== 0) msg += `כשהאחוזים שווים, תמיד יוצא פחות: ${ltr('(1−x)(1+x) = 1−x²')}, כלומר ירידה של ${ltr(num(A * A / 100) + '%')} מכל מחיר שהוא.`;
+    else if (A !== 0 && B !== 0) msg += 'נסו ללחוץ "החלפת סדר השינויים": האם התוצאה משתנה? למה?';
+    status(pred === real ? 'ok' : 'warn', (pred === real ? 'הניבוי נכון. ' : 'הניבוי לא התאים. ') + msg);
+  }
+
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', render));
+  document.querySelectorAll('.seg button').forEach(bt => bt.addEventListener('click', () => {
+    pred = bt.dataset.p;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === bt)));
+    render();
+  }));
+  $('#swap').addEventListener('click', () => { const a = $('#A').value; $('#A').value = $('#B').value; $('#B').value = a; render(); });
+  $('#reset').addEventListener('click', () => {
+    for (const k in DEF) $('#' + k).value = DEF[k];
+    pred = null; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    render();
+  });
+  window.addEventListener('load', render);
+  render();
+})();
+
+(function () {
+  if (window.parent === window) return;
+  let last = 0;
+  function send() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (h !== last) { last = h; window.parent.postMessage({ simHeight: h }, '*'); }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  send();
+})();
+</script>
+</body>
+</html>

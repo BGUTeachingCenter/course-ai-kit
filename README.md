@@ -10,7 +10,9 @@
 ## מה אפשר לבנות
 | תיקייה | מה בונים |
 |---|---|
-| `skills/simulations/` | סימולציות אינטראקטיביות (קובץ HTML אחד) |
+| `skills/simulations/` | סימולציה: מדגימה תופעה אחת (קובץ HTML אחד) |
+| `skills/lessons/` | לומדה: מהלך לימודי שלם, עם מעקב במודל (SCORM) |
+| `skills/games/` | משחק: תרגול מיומנות קשה בבדיקה עצמית |
 | `skills/moodle-styled-areas/` | אזורים מעוצבים לדף הקורס במודל |
 | `skills/moodle-quiz/` | בחנים בקובץ שמעלים ישר למודל |
 | `skills/exercises-and-solutions/` | תרגילים ותשובונים |

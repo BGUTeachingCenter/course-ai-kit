@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  קובץ התחלה לסימולציה / משחק / לומדה (shared/interactive.md).
+  מחליפים כל {{...}}, וכותבים את התוכן בין "תוכן" ל"סוף תוכן", ואת הלוגיקה ב-render().
+
+  שיבוץ ב-iframe באתר: הדף המארח צריך את הקוד הזה (פעם אחת), והתוצר מדווח על הגובה שלו:
+  <script>
+  window.addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.simHeight !== 'number') return;
+    document.querySelectorAll('iframe.sim-frame').forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = (e.data.simHeight + 4) + 'px';
+    });
+  });
+  </script>
+  <iframe class="sim-frame" src="..." title="..." width="100%" height="700" style="border:none" loading="lazy"></iframe>
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{כותרת}}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<style>
+  /* צבעים: להחליף לפי course/COURSE.md */
+  :root {
+    --ink: #1e3a5f; --ink-soft: #4a5a6e; --line: #d7dfe9; --soft: #f3f7fc; --card: #fff;
+    --accent: #1e78d6; --accent2: #e07b00; --muted: #8a96a6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font-family: 'Rubik', 'Alef', 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  .sim { max-width: 900px; margin: 0 auto; padding: 12px 14px 16px; }
+  .sim h1 { font-size: 1.3rem; margin: 0 0 2px; font-weight: 800; }
+  .lead { margin: 0 0 12px; color: var(--ink-soft); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 260px; min-width: 0; }
+  .panel { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; }
+  /* פקדים */
+  .ctl { display: block; margin: 6px 0 12px; }
+  .ctl .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+  .ctl output { font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+  .btn { font: inherit; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--ink); color: var(--ink);
+    background: #fff; border-radius: 8px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  .btn:hover { background: var(--soft); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 8px 14px; min-height: 44px; font: inherit; color: var(--ink); cursor: pointer; }
+  .seg button + button { border-inline-start: 1px solid var(--line); }
+  .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .toolbar .spacer { flex: 1; }
+  .chk { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--ink); }
+  /* משוב: תמיד גם במילים, לא רק בצבע */
+  .status { border-radius: 8px; padding: 8px 12px; font-weight: 600; margin-top: 10px; }
+  .status.ok { background: #e8f5ec; color: #1d6b3f; }
+  .status.info { background: #eaf2fb; color: var(--ink); }
+  .status.warn { background: #fff4e0; color: #8a4b00; }
+  .status.bad { background: #fdeaea; color: #a11d1d; }
+  /* נוסחאות ומספרים */
+  .eq { direction: ltr; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .eq .katex { font-size: 1.15em; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .note { font-size: 0.9rem; color: var(--ink-soft); margin: 6px 0 0; }
+  table.res { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.res th, table.res td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: center; }
+  table.res td:first-child, table.res th:first-child { text-align: right; }
+  /* "נסו קודם": מסתיר תוצאות עד שהסטודנט מחליט לבדוק */
+  .hide-res .resv { filter: blur(6px); user-select: none; }
+  @media (max-width: 560px) { .sim { padding: 8px 8px 12px; } .sim h1 { font-size: 1.15rem; } }
+</style>
+</head>
+<body>
+<main class="sim" id="app">
+  <h1>{{כותרת}}</h1>
+  <p class="lead">{{שאלה אחת שהסימולציה עונה עליה}}</p>
+
+  <div class="toolbar">
+    <button class="btn" id="reset" type="button">{{חזרה לדוגמה מהשיעור}}</button>
+    <span class="spacer"></span>
+    <label class="chk"><input type="checkbox" id="hide"> הסתירו את התוצאות (נסו לחשב קודם)</label>
+  </div>
+
+  <!-- תוכן -->
+  <div class="row">
+    <div class="diagram"><svg id="svg" viewBox="0 0 520 300" role="img" aria-label="{{מה רואים בתרשים}}"></svg></div>
+    <div class="panel">
+      <label class="ctl"><span class="lab">{{פרמטר}}<output id="oA"></output></span>
+        <input type="range" id="A" min="0" max="100" step="1" value="50"></label>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <div class="eq" id="eq1"></div>
+    <div class="status info" id="stat" role="status" aria-live="polite"></div>
+  </div>
+  <!-- סוף תוכן -->
+</main>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  /* מספר לתצוגה: מפריד אלפים, מינוס אמיתי, בלי "-0" */
+  const fmt = (v, d = 0) => (Math.abs(v) < 1e-9 ? 0 : v)
+    .toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  /* נוסחה: KaTeX אם נטען, אחרת טקסט רגיל */
+  function tex(el, latex, plain) {
+    if (typeof el === 'string') el = $(el);
+    if (window.katex) { try { katex.render(latex, el, { throwOnError: false }); return; } catch (e) {} }
+    el.textContent = plain || latex;
+  }
+  function status(kind, text) { const s = $('#stat'); s.className = 'status ' + kind; s.textContent = text; }
+
+  const DEF = { A: 50 };                      // ערכי הדוגמה מהשיעור
+
+  function render() {
+    const A = +$('#A').value;
+    $('#oA').textContent = fmt(A);
+    $('#app').classList.toggle('hide-res', $('#hide').checked);
+    tex('#eq1', `A = ${A}`, `A = ${A}`);
+    // ציור: $('#svg').innerHTML = `...`;
+    status('info', '{{פירוש מה שרואים עכשיו, לא רק מספר}}');
+  }
+
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', render));
+  $('#reset').addEventListener('click', () => { for (const k in DEF) $('#' + k).value = DEF[k]; render(); });
+  window.addEventListener('load', render);   // אחרי ש-KaTeX נטען
+  render();
+})();
+
+/* autoheight: מדווח גובה לדף שמשבץ אותנו ב-iframe (לא עושה כלום כשנפתח לבד) */
+(function () {
+  if (window.parent === window) return;
+  let last = 0;
+  function send() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (h !== last) { last = h; window.parent.postMessage({ simHeight: h }, '*'); }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  send();
+})();
+</script>
+</body>
+</html>
