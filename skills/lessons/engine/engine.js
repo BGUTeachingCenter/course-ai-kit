@@ -3,7 +3,8 @@
 'use strict';
 
 /* ---------- content helpers (global, used by lesson files) ---------- */
-/* הדמויות מוגדרות בקובץ הלומדה: window.LOMDA_CHARS = { id: { name, emoji } } (לפני Lomda.start) */
+/* דמויות (לא חובה): בקובץ הלומדה, window.LOMDA_CHARS = { id: { name, emoji, color?, bubble? } } לפני Lomda.start.
+   color = רקע העיגול של הדמות, bubble = רקע בועת הדיבור. לומדה בלי דמויות פשוט לא משתמשת ב-say(). */
 const CHARS = new Proxy({}, { get: (_, k) => (window.LOMDA_CHARS || {})[k] || { name: k, emoji: '💬' } });
 /* Hebrew words inside a formula are isolated so the LTR formula keeps its order (e.g. Pr(A | B)) */
 const heb = s => String(s).replace(/[\u0590-\u05FF]+(?:[ \-][\u0590-\u05FF]+)*/g, w => '<bdi>' + w + '</bdi>');
@@ -13,8 +14,10 @@ window.defs = arr => '<div class="defs">' + arr.map(d => '<span>' + window.m(d[0
 window.ov  = s => '<span class="ov">' + s + '</span>';
 window.say = (who, t) => {
   const c = CHARS[who];
-  return '<div class="say ' + who + '"><div class="av" aria-hidden="true">' + c.emoji +
-    '</div><div class="bub"><div class="who">' + c.name + '</div>' + t + '</div></div>';
+  const av = c.color ? ' style="background:' + c.color + '"' : '';
+  const bub = c.bubble ? ' style="background:' + c.bubble + '"' : '';
+  return '<div class="say ' + who + '"><div class="av" aria-hidden="true"' + av + '>' + c.emoji +
+    '</div><div class="bub"' + bub + '><div class="who">' + c.name + '</div>' + t + '</div></div>';
 };
 window.box = (kind, title, html) =>
   '<div class="box ' + kind + '">' + (title ? '<div class="box-t">' + title + '</div>' : '') + html + '</div>';
@@ -344,149 +347,14 @@ ACT.quiz = (box, a, done, ctx) => {
 };
 
 /* Custom widgets */
-ACT.widget = (box, a, done) => WIDGETS[a.name](box, a, done);
+ACT.widget = (box, a, done) => {
+  if (!WIDGETS[a.name]) { box.append(h('div', { class: 'fb bad' }, 'הווידג\'ט "' + a.name + '" לא הוגדר בקובץ הלומדה (Lomda.widget).')); return; }
+  WIDGETS[a.name](box, a, done);
+};
+/* ווידג'טים: נכתבים בקובץ הלומדה, לא כאן (המנוע משותף לכל הקורסים).
+   Lomda.widget('name', (box, a, done) => { ... done(); })  ומשתמשים בו במסך: activity: { kind: 'widget', name: 'name', ... }
+   כלים זמינים: Lomda.util.h / shuffle / fmt / parseNum, ו-Lomda.css('...') לעיצוב של הווידג'ט. */
 const WIDGETS = {};
-
-/* 100 customers: conditional probability by "shrinking the world" */
-WIDGETS.condGrid = (box, a, done) => {
-  const nAB = 30, nB = 40, nA = 42;
-  const types = [];
-  for (let i = 0; i < 100; i++) {
-    const inB = i < nB, inA = i < nAB || (i >= nB && i < nB + (nA - nAB));
-    types.push({ A: inA, B: inB });
-  }
-  const cells = shuffle(types, 20261106);
-  box.append(h('div', { class: 'instr' }, 'כל משבצת = לקוח אחד מאתמול. לחצו על הכפתורים וצפו מה קורה לעולם.'));
-  box.append(h('div', { class: 'legend' },
-    '<span><span style="display:inline-block;width:14px;height:14px;background:var(--night);border-radius:3px;vertical-align:-2px"></span> הגיע אחרי חצות (' + m('B') + ')</span>' +
-    '<span><span style="display:inline-block;width:14px;height:14px;background:#fff3d9;border:1px solid #ecdcb9;border-radius:3px;vertical-align:-2px"></span> הגיע לפני חצות</span>' +
-    '<span>🌶️ ביקש חריף כפול (' + m('A') + ')</span><span>🙂 לא ביקש</span>'));
-  const seg = h('div', { class: 'seg' });
-  const grid = h('div', { class: 'grid100', role: 'img', 'aria-label': '100 לקוחות' });
-  const els = cells.map(c => {
-    const e = h('div', { class: 'cell' + (c.B ? ' night' : '') }, c.A ? '🌶️' : '🙂');
-    grid.append(e); return e;
-  });
-  const calc = h('div', { class: 'calc' });
-  const seen = new Set();
-  const modes = {
-    all: { label: 'כל הלקוחות (' + 'Ω' + ')', keep: () => true,
-      html: () => 'בוחרים לקוח אקראי מבין 100 הלקוחות. כל לקוח באותו סיכוי.' +
-        mb('Pr(A) = |A| / |Ω| = 42 / 100 = 0.42') + mb('Pr(B) = 0.40 ,   Pr(A ∩ B) = 0.30') },
-    B: { label: 'בהינתן B: רק לקוחות לילה', keep: c => c.B,
-      html: () => 'יודעים שהלקוח הגיע אחרי חצות ⇐ <b>העולם הצטמצם ל-40 לקוחות</b>. מתוכם 30 ביקשו חריף כפול.' +
-        mb('Pr(A | B) = |A ∩ B| / |B| = 30 / 40 = 0.75') + mb('= Pr(A ∩ B) / Pr(B) = 0.30 / 0.40') },
-    A: { label: 'בהינתן A: רק מבקשי חריף כפול', keep: c => c.A,
-      html: () => 'עכשיו יודעים שהלקוח ביקש חריף כפול ⇐ העולם הוא 42 לקוחות. כמה מהם לילה?' +
-        mb('Pr(B | A) = |A ∩ B| / |A| = 30 / 42 ≈ 0.714') + '<div>שימו לב: זה <b>לא</b> אותו מספר כמו ' + m('Pr(A | B)') + '!</div>' }
-  };
-  const btns = {};
-  Object.keys(modes).forEach(k => {
-    const b = h('button', {}, modes[k].label);
-    b.onclick = () => set(k);
-    btns[k] = b; seg.append(b);
-  });
-  function set(k) {
-    Object.keys(btns).forEach(x => btns[x].classList.toggle('on', x === k));
-    els.forEach((e, i) => e.classList.toggle('out', !modes[k].keep(cells[i])));
-    calc.innerHTML = modes[k].html();
-    seen.add(k);
-    if (seen.has('A') && seen.has('B')) done();
-  }
-  box.append(seg, grid, calc);
-  set('all');
-};
-
-/* Probability tree for total probability */
-WIDGETS.tree = (box, a, done) => {
-  const st = { p: 0.7, q1: 0.10, q2: 0.02 };
-  box.append(h('div', { class: 'instr' }, 'הזיזו את המחוונים וצפו איך ' + m('Pr(A)') + ' מורכב משני ענפים.'));
-  const sliders = h('div');
-  const mk = (key, label, min, max, step) => {
-    const row = h('div', { class: 'sl' });
-    const id = 'sl-' + key;
-    const lab = h('label', { for: id }, label);
-    const inp = h('input', { type: 'range', id, min, max, step, value: st[key] });
-    const out = h('output', {}, fmt(st[key], 2));
-    inp.oninput = () => { st[key] = +inp.value; out.textContent = fmt(st[key], 2); draw(); };
-    row.append(lab, inp, out); sliders.append(row);
-  };
-  mk('p', 'פיתות מהדוד: ' + m('Pr(B)'), 0.05, 0.95, 0.05);
-  mk('q1', 'קרועות אצל הדוד: ' + m('Pr(A | B)'), 0, 0.5, 0.01);
-  mk('q2', 'קרועות בגורמה: ' + m('Pr(A | B̄)'), 0, 0.5, 0.01);
-  const svgWrap = h('div');
-  const calc = h('div', { class: 'calc' });
-  box.append(sliders, svgWrap, calc);
-  function draw() {
-    const { p, q1, q2 } = st;
-    const ink = '#2a221c', chili = '#c4351b', muted = '#6e6255', math = '#6a3d9a';
-    const node = (x, y, t, col) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="16" font-weight="500" fill="' + (col || ink) + '">' + t + '</text>';
-    const edge = (x1, y1, x2, y2, lab, w) => {
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#b9a989" stroke-width="' + (1.5 + 6 * w) + '" stroke-linecap="round"/>' +
-        '<rect x="' + (mx - 30) + '" y="' + (my - 13) + '" width="60" height="24" rx="8" fill="#fffdf8" stroke="#e7dcc8"/>' +
-        '<text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" font-size="14" fill="' + math + '">' + fmt(lab, 2) + '</text>';
-    };
-    const leaf = (x, t, val, hot) => node(x, 262, t, hot ? chili : ink) +
-      '<text x="' + x + '" y="286" text-anchor="middle" font-size="15" fill="' + (hot ? chili : muted) + '" font-weight="' + (hot ? 700 : 400) + '">' + fmt(val, 3) + '</text>';
-    svgWrap.innerHTML = '<svg class="tree" viewBox="0 0 640 300" role="img" aria-label="עץ הסתברות">' +
-      node(320, 24, '🫓 פיתה אקראית') +
-      edge(320, 34, 165, 120, p, p) + edge(320, 34, 475, 120, 1 - p, 1 - p) +
-      node(165, 140, 'מאפיית הדוד (B)') + node(475, 140, 'מאפיית הגורמה (B̄)') +
-      edge(165, 150, 85, 240, q1, q1) + edge(165, 150, 245, 240, 1 - q1, 1 - q1) +
-      edge(475, 150, 395, 240, q2, q2) + edge(475, 150, 555, 240, 1 - q2, 1 - q2) +
-      leaf(85, 'קרועה (A)', p * q1, true) + leaf(245, 'שלמה', p * (1 - q1)) +
-      leaf(395, 'קרועה (A)', (1 - p) * q2, true) + leaf(555, 'שלמה', (1 - p) * (1 - q2)) +
-      '</svg>';
-    const tot = p * q1 + (1 - p) * q2;
-    calc.innerHTML = 'מכפילים לאורך כל ענף, ומחברים את הענפים שמסתיימים ב-A:' +
-      mb('Pr(A) = Pr(B)·Pr(A | B) + Pr(B̄)·Pr(A | B̄)') +
-      mb('= ' + fmt(p, 2) + '·' + fmt(q1, 2) + ' + ' + fmt(1 - p, 2) + '·' + fmt(q2, 2) + ' = <b>' + fmt(tot, 4) + '</b>');
-  }
-  draw();
-  done();
-};
-
-/* Independence from data: for each case the student decides whether A depends on B.
-   a = {aLabel, cases:[{icon, name, nB, kB, nA, ans:'indep'|'dep', fb}]}
-   nB = days with B (out of 100), kB = good days among them, nA = good days overall. */
-WIDGETS.indepCases = (box, a, done) => {
-  if (a.instr) box.append(h('div', { class: 'instr' }, a.instr));
-  box.append(h('div', { class: 'legend' }, '<span>כל ריבוע = יום אחד מתוך 100</span><span><span class="dot a" style="display:inline-block;vertical-align:-2px"></span> ' + a.aLabel + '</span>'));
-  const dots = (n, red) => { let s = ''; for (let i = 0; i < n; i++) s += '<span class="dot' + (i < red ? ' a' : '') + '"></span>'; return s; };
-  let solved = 0;
-  a.cases.forEach((c, idx) => {
-    if (idx) box.append(h('hr', { class: 'item-sep' }));
-    const nN = 100 - c.nB, kN = c.nA - c.kB;
-    box.append(h('div', { class: 'q' }, c.icon + ' <b>' + c.name + '</b>'));
-    const panels = h('div', { class: 'panels' });
-    panels.append(
-      h('div', { class: 'panel b' }, '<div class="pt">' + c.icon + ' ימים עם ' + c.short + ' (' + m('B') + '): ' + c.nB + ' ימים</div><div class="dots">' + dots(c.nB, c.kB) + '</div><div class="pr">' + c.kB + ' ימים טובים מתוך ' + c.nB + '</div>'),
-      h('div', { class: 'panel' }, '<div class="pt">ימים בלי ' + c.short + ' (' + m(ov('B')) + '): ' + nN + ' ימים</div><div class="dots">' + dots(nN, kN) + '</div><div class="pr">' + kN + ' ימים טובים מתוך ' + nN + '</div>'));
-    const row = h('div', { class: 'row-actions' });
-    const fb = h('div', { class: 'fb' });
-    const btns = [['indep', 'בלתי תלויים'], ['dep', 'תלויים']].map(([k, label]) => {
-      const b = h('button', { class: 'btn ghost small' }, label);
-      b.onclick = () => {
-        const prod = (c.nA / 100) * (c.nB / 100), inter = c.kB / 100;
-        const calc = mb('Pr(A)·Pr(B) = ' + fmt(c.nA / 100, 2) + '·' + fmt(c.nB / 100, 2) + ' = ' + fmt(prod, 4) +
-            (c.ans === 'indep' ? '  =  ' : '  ≠  ') + fmt(inter, 2) + ' = Pr(A ∩ B)') +
-          mb('Pr(A | B) = ' + c.kB + '/' + c.nB + ' = ' + fmt(c.kB / c.nB, 2)) +
-          mb('Pr(A | ' + ov('B') + ') = ' + kN + '/' + nN + ' = ' + fmt(kN / nN, 2));
-        if (k === c.ans) {
-          fb.className = 'fb good'; fb.innerHTML = '✔ ' + c.fb + calc;
-          btns.forEach(x => x.disabled = true); b.classList.remove('ghost');
-          if (++solved === a.cases.length) done();
-        } else {
-          fb.className = 'fb bad';
-          fb.innerHTML = 'לא בדיוק. השוו את <b>אחוז</b> הימים הטובים בשתי הקופסאות, ולא את המספר שלהם.';
-        }
-      };
-      row.append(b); return b;
-    });
-    box.append(panels, row, fb);
-  });
-};
 
 /* ---------- player ---------- */
 let L, cur = 0, doneSet = new Set(), review = false, stage, nextB, prevB, hint, barI, pc;
@@ -547,18 +415,13 @@ function render(i) {
 }
 
 window.Lomda = {
+  widget(name, fn) { WIDGETS[name] = fn; },
+  util: { h, shuffle, fmt, parseNum },
+  css(s) { document.head.append(h('style', null, s)); },
   start(lesson) {
     L = lesson;
+    /* מצב בדיקה למרצה: מוסיפים ?review=1 לכתובת, ואפשר לעבור בין מסכים בלי לפתור. אין כפתור גלוי לסטודנטים. */
     review = /[?&]review=1/.test(location.search);
-    try { if (localStorage.getItem('lomda-admin') === '1') review = true; } catch (e) {}
-    const adminB = document.getElementById('admin');
-    const paintAdmin = () => { adminB.classList.toggle('on', review); adminB.textContent = review ? '🔓 מצב מנהל: פעיל' : '🔑 מנהל'; };
-    adminB.onclick = () => {
-      review = !review;
-      try { localStorage.setItem('lomda-admin', review ? '1' : '0'); } catch (e) {}
-      paintAdmin(); updateNav();
-    };
-    paintAdmin();
     document.title = L.title;
     document.querySelector('.badge').textContent = L.badge;
     document.querySelector('.ltitle').textContent = L.title;

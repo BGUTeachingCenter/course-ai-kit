@@ -2,7 +2,6 @@
 
 One package, one SCO per lesson (Moodle shows them as a table of contents).
 In the packaged copy only (the source files are not changed):
-  - the admin button and admin mode are removed,
   - the in-page "next chapter" link is dropped (navigation is Moodle's job;
     a plain link would load the next lesson inside the current SCO's session).
 
@@ -19,16 +18,8 @@ import zipfile
 from html import escape
 
 
-ADMIN_CHECK = "try { if (localStorage.getItem('lomda-admin') === '1') review = true; } catch (e) {}"
-ADMIN_CSS = '<style>#admin{display:none!important}</style>'
-
-
 def strip_for_lms(page: str) -> str:
-    if ADMIN_CHECK not in page:
-        sys.exit('admin check not found in engine; update package_scorm.py')
-    page = page.replace(ADMIN_CHECK, '')
     page = re.sub(r"nextHref:\s*'[^']*',?", '', page)
-    page = page.replace('</head>', ADMIN_CSS + '</head>', 1)
     return page
 
 

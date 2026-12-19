@@ -1,9 +1,63 @@
 /* לומדה לדוגמה: אי-תלות (פרק 3 מתוך לומדת "הסתברות בדוכן Ω" של היחידה לקידום איכות ההוראה) */
 window.LOMDA_CHARS = {
   dani:  { name: 'דני, בעל הדוכן', emoji: '👨🏻‍🍳' },
-  noa:   { name: 'נועה, סטודנטית לחקר ביצועים', emoji: '👩🏽‍🎓' },
-  sigma: { name: 'סיגמא, החתול של הדוכן', emoji: '🐈' }
+  noa:   { name: 'נועה, סטודנטית לחקר ביצועים', emoji: '👩🏽‍🎓', color: 'var(--olive-l)', bubble: '#fbfdf6' },
+  sigma: { name: 'סיגמא, החתול של הדוכן', emoji: '🐈', color: '#efe3f7' }
 };
+
+/* ווידג'ט של הלומדה הזו: 100 ימים בשתי קופסאות, האם A ו-B בלתי תלויים? */
+Lomda.css(`
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.95em;color:var(--muted);margin:6px 0}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.panel{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.panel.b{border-color:var(--night)}
+.panel .pt{font-weight:500;font-size:.92em;margin-bottom:6px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;direction:ltr}
+.dot{width:15px;height:15px;border-radius:3px;background:#eadfc6}
+.dot.a{background:var(--chili)}
+.panel .pr{margin-top:8px;font-size:.95em}
+@media (max-width:620px){ .panels{grid-template-columns:1fr} }
+`);
+{
+const { h, fmt } = Lomda.util;
+Lomda.widget('indepCases', (box, a, done) => {
+  if (a.instr) box.append(h('div', { class: 'instr' }, a.instr));
+  box.append(h('div', { class: 'legend' }, '<span>כל ריבוע = יום אחד מתוך 100</span><span><span class="dot a" style="display:inline-block;vertical-align:-2px"></span> ' + a.aLabel + '</span>'));
+  const dots = (n, red) => { let s = ''; for (let i = 0; i < n; i++) s += '<span class="dot' + (i < red ? ' a' : '') + '"></span>'; return s; };
+  let solved = 0;
+  a.cases.forEach((c, idx) => {
+    if (idx) box.append(h('hr', { class: 'item-sep' }));
+    const nN = 100 - c.nB, kN = c.nA - c.kB;
+    box.append(h('div', { class: 'q' }, c.icon + ' <b>' + c.name + '</b>'));
+    const panels = h('div', { class: 'panels' });
+    panels.append(
+      h('div', { class: 'panel b' }, '<div class="pt">' + c.icon + ' ימים עם ' + c.short + ' (' + m('B') + '): ' + c.nB + ' ימים</div><div class="dots">' + dots(c.nB, c.kB) + '</div><div class="pr">' + c.kB + ' ימים טובים מתוך ' + c.nB + '</div>'),
+      h('div', { class: 'panel' }, '<div class="pt">ימים בלי ' + c.short + ' (' + m(ov('B')) + '): ' + nN + ' ימים</div><div class="dots">' + dots(nN, kN) + '</div><div class="pr">' + kN + ' ימים טובים מתוך ' + nN + '</div>'));
+    const row = h('div', { class: 'row-actions' });
+    const fb = h('div', { class: 'fb' });
+    const btns = [['indep', 'בלתי תלויים'], ['dep', 'תלויים']].map(([k, label]) => {
+      const b = h('button', { class: 'btn ghost small' }, label);
+      b.onclick = () => {
+        const prod = (c.nA / 100) * (c.nB / 100), inter = c.kB / 100;
+        const calc = mb('Pr(A)·Pr(B) = ' + fmt(c.nA / 100, 2) + '·' + fmt(c.nB / 100, 2) + ' = ' + fmt(prod, 4) +
+            (c.ans === 'indep' ? '  =  ' : '  ≠  ') + fmt(inter, 2) + ' = Pr(A ∩ B)') +
+          mb('Pr(A | B) = ' + c.kB + '/' + c.nB + ' = ' + fmt(c.kB / c.nB, 2)) +
+          mb('Pr(A | ' + ov('B') + ') = ' + kN + '/' + nN + ' = ' + fmt(kN / nN, 2));
+        if (k === c.ans) {
+          fb.className = 'fb good'; fb.innerHTML = '✔ ' + c.fb + calc;
+          btns.forEach(x => x.disabled = true); b.classList.remove('ghost');
+          if (++solved === a.cases.length) done();
+        } else {
+          fb.className = 'fb bad';
+          fb.innerHTML = 'לא בדיוק. השוו את <b>אחוז</b> הימים הטובים בשתי הקופסאות, ולא את המספר שלהם.';
+        }
+      };
+      row.append(b); return b;
+    });
+    box.append(panels, row, fb);
+  });
+});
+}
 (function () {
 const Bb = ov('B'), Ab = ov('A');
 const coinRow = (o, a, b, c) => `<tr><td class="c">${m(o)}</td><td class="c">${a ? '✔' : ''}</td><td class="c">${b ? '✔' : ''}</td><td class="c">${c ? '✔' : ''}</td></tr>`;
