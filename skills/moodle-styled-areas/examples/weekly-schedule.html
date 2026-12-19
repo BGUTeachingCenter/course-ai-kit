@@ -1,0 +1,49 @@
+<!--
+  דוגמה: לוח זמנים שבועי לדף הקורס במודל. מבוסס על תוצר מהפיילוט.
+  מצבי שורה: עבר (אפור), השבוע הנוכחי (צהוב + ◀), שבוע מיוחד (אין לימודים / בוחן) בשורה ממוזגת, עתיד (רגיל).
+  שבועות שעברו מסומנים בצבע אפור ולא ב-opacity: opacity מוריד את הניגודיות מתחת לתקן.
+  עדכון שבועי: "תעביר את השבוע הנוכחי לשבוע 5" — הסוכן מזיז את הסימון ומאפיר את השורה הקודמת.
+  ערכת צבעים כמו ב-welcome-block.html. כל מה שב-[ ] מחליפים.
+-->
+<div dir="rtl" style="font-family: 'Rubik', 'Alef', Arial, sans-serif; box-sizing: border-box; width: 100%; margin: 20px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; background-color: #ffffff; color: #334155;">
+  <div style="background-color: #1e3a8a; padding: 20px; text-align: center;">
+    <h2 style="margin: 0; font-size: 24px; font-weight: bold; color: #ffffff;">לוח זמנים ונושאי הקורס</h2>
+  </div>
+  <div style="padding: 20px;">
+    <!-- בטלפון הטבלה נגללת לרוחב בתוך עצמה, ולא שוברת את הדף -->
+    <div style="overflow-x: auto;">
+    <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5;">
+      <thead>
+        <tr><th style="padding: 10px 8px; text-align: right; border-bottom: 2px solid #1e3a8a; color: #1e3a8a; white-space: nowrap; width: 8%;">שבוע</th><th style="padding: 10px 8px; text-align: right; border-bottom: 2px solid #1e3a8a; color: #1e3a8a; white-space: nowrap; width: 12%;">תאריך</th><th style="padding: 10px 8px; text-align: right; border-bottom: 2px solid #1e3a8a; color: #1e3a8a; white-space: nowrap; width: 38%;">הרצאה</th><th style="padding: 10px 8px; text-align: right; border-bottom: 2px solid #1e3a8a; color: #1e3a8a; white-space: nowrap; width: 27%;">תרגול</th><th style="padding: 10px 8px; text-align: right; border-bottom: 2px solid #1e3a8a; color: #1e3a8a; white-space: nowrap; width: 15%;">תרגיל בית</th></tr>
+      </thead>
+      <tbody>
+        <tr style="color: #64748b;">
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">1</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא ההרצאה]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא התרגול]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">תרגיל 1</td>
+        </tr>
+        <tr style=" color: #64748b;">
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">2</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td>
+          <td colspan="3" style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; background-color: #fef2f2; border-right: 3px solid #ef4444; color: #991b1b; text-align: center; font-weight: bold;">🚫 [אין לימודים: חג / שבתון]</td>
+        </tr>
+        <tr style="color: #64748b;">
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">3</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא ההרצאה]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא התרגול]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">תרגיל 2</td>
+        </tr>
+        <!-- השבוע הנוכחי: רקע צהוב, פס בצד וחץ. כל שבוע מעבירים את הסימון שורה אחת למטה. -->
+        <tr style="background-color: #fef9c3; font-weight: bold; color: #1e293b;">
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center; border-right: 4px solid #ca8a04;">4 ◀</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא ההרצאה]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא התרגול]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">תרגיל 3</td>
+        </tr>
+        <tr style="">
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">5</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td>
+          <td colspan="3" style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; background-color: #eff6ff; border-right: 3px solid #3b82f6; color: #1e40af; text-align: center; font-weight: bold;">📝 בוחן אמצע</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">6</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא ההרצאה]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא התרגול]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">תרגיל 4</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; text-align: center;">7</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; white-space: nowrap;">[תאריך]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא ההרצאה]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">[נושא התרגול]</td><td style="padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;">תרגיל 5</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="margin-top: 16px; font-size: 14px; color: #475569; background-color: #f8fafc; padding: 12px; border-right: 3px solid #93c5fd; border-radius: 4px;"><strong>הערה:</strong> ייתכנו שינויים בלוח הזמנים במהלך הסמסטר.</div>
+  </div>
+</div>
