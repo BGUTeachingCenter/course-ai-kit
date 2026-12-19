@@ -96,6 +96,9 @@ const SCORM = {
   location(i) { this.set('cmi.core.lesson_location', 'cmi.location', i); },
   suspend(str) { this.set('cmi.suspend_data', 'cmi.suspend_data', str); this.commit(); },
   score(pct) {
+    /* חזרה על הבוחן: נשמר הציון הגבוה. ניסיון חוזר עם ציון נמוך יותר לא דורס אותו. */
+    const prev = parseFloat(this.get('cmi.core.score.raw', 'cmi.score.raw'));
+    if (!isNaN(prev) && prev >= pct) return;
     this.set('cmi.core.score.min', 'cmi.score.min', 0);
     this.set('cmi.core.score.max', 'cmi.score.max', 100);
     this.set('cmi.core.score.raw', 'cmi.score.raw', pct);
@@ -305,9 +308,11 @@ ACT.quiz = (box, a, done, ctx) => {
     if (i >= n) {
       const pct = Math.round(100 * score / n);
       box.append(h('div', { class: 'score' }, score + ' / ' + n));
-      const msg = pct === 100 ? 'מושלם! דני תולה את התמונה שלכם על הקיר של הדוכן 🏆'
-        : pct >= 70 ? 'יפה מאוד! אפשר לעבור לפרק הבא — ושווה להציץ שוב בשאלות שפספסתם.'
-        : 'שווה לחזור על המסכים הקודמים ולנסות שוב. גם נועה לא הבינה הכול בפעם הראשונה.';
+      /* הודעות סיום: אפשר להחליף בקובץ הלומדה עם a.endMsgs = [מושלם, 70 ומעלה, מתחת ל-70] */
+      const em = a.endMsgs || ['מושלם! 🏆',
+        'יפה מאוד! שווה להציץ שוב בשאלות שפספסתם.',
+        'שווה לחזור על המסכים הקודמים ולנסות שוב.'];
+      const msg = pct === 100 ? em[0] : pct >= 70 ? em[1] : em[2];
       box.append(h('p', { style: 'text-align:center' }, msg));
       const again = h('button', { class: 'btn ghost' }, 'לנסות שוב את הבוחן');
       again.onclick = () => { i = 0; score = 0; run(); };
