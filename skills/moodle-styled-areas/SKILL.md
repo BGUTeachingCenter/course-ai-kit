@@ -21,4 +21,5 @@ description: Build styled HTML blocks for a Moodle course page (אזור מעו�
 <!-- TODO -->
 
 ## דוגמה
-<!-- TODO: דוגמה עובדת, גנרית -->
+- `examples/welcome-block.html`: בלוק "ברוכים הבאים" (כותרת, פתיח, כרטיסי צוות, חומרי לימוד). נבדק במודל אמיתי. מבוסס על תוצר מהפיילוט.
+<!-- TODO: עוד דוגמאות -->

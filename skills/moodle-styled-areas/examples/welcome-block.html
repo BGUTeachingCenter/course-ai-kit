@@ -1,0 +1,71 @@
+<!--
+  דוגמה: בלוק "ברוכים הבאים" לראש דף הקורס במודל.
+  מדביקים ב"אזור טקסט ומדיה" או ב"דף", דרך כפתור קוד המקור (</>).
+  עיצוב inline בלבד (מודל מוחק <style> ו-<script>). פריסה רספונסיבית בלי media queries: flex-wrap + min-width.
+  ערכת צבעים (להחלפה לפי COURSE.md):
+    ראשי כהה  #1e3a8a   ראשי  #1d4ed8   הדגשה  #93c5fd   רקע בהיר  #eff6ff
+    טקסט  #334155   טקסט משני  #64748b   גבולות  #e2e8f0   אזהרה  #b45309
+  כל מה שבסוגריים מרובעים [ ] מחליפים בפרטי הקורס.
+-->
+<div dir="rtl" style="font-family: 'Rubik', 'Alef', Arial, sans-serif; box-sizing: border-box; width: 100%; margin: 20px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; background-color: #ffffff; color: #334155;">
+
+  <!-- כותרת -->
+  <div style="background-color: #1e3a8a; padding: 40px 20px; text-align: center;">
+    <h2 style="margin: 0; font-size: 28px; font-weight: bold; color: #ffffff; line-height: 1.4;">
+      ברוכות הבאות וברוכים הבאים<br>
+      <span style="color: #dbeafe; font-weight: normal;">לקורס [שם הקורס]</span>
+    </h2>
+  </div>
+
+  <!-- פתיח: מה נלמד ולמה, 3-4 משפטים -->
+  <div style="padding: 32px; line-height: 1.8; font-size: 17px;">
+    <p style="margin-top: 0;">[במהלך הסמסטר נלמד... המטרה שלנו היא...]</p>
+    <p style="font-weight: bold; text-align: center; font-size: 20px; color: #1d4ed8; margin: 28px 0 0 0;">בהצלחה לכולנו!</p>
+  </div>
+
+  <!-- צוות הקורס: כרטיס לכל איש צוות. בטלפון הכרטיסים נערמים זה מתחת לזה -->
+  <div style="background-color: #f8fafc; padding: 32px; border-top: 1px solid #e2e8f0;">
+    <h3 style="color: #1e3a8a; margin: 0 0 24px 0; font-size: 22px; text-align: center;">צוות הקורס</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+      <div style="flex: 1; min-width: 260px; background-color: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <h4 style="margin: 0; color: #1d4ed8; font-size: 18px;">[שם המרצה]</h4>
+        <p style="margin: 2px 0 16px 0; font-size: 14px; color: #64748b;">מרצה</p>
+        <p style="margin: 6px 0; font-size: 15px;"><strong>✉️ דוא"ל:</strong> <a style="color: #1e3a8a; font-weight: bold;" href="mailto:[email]">[email]</a></p>
+        <p style="margin: 6px 0; font-size: 15px;"><strong>🏢 חדר:</strong> [בניין, חדר]</p>
+        <div style="margin-top: 14px; background-color: #eff6ff; padding: 12px; border-radius: 8px; border-right: 3px solid #93c5fd;">
+          <p style="margin: 0; font-size: 15px;"><strong>🕒 שעות קבלה:</strong> [יום ושעה]</p>
+          <p style="margin: 4px 0 0 0; font-size: 14px; color: #b45309; font-weight: bold;">* [בתיאום מראש במייל]</p>
+        </div>
+      </div>
+
+      <!-- מעתיקים את הכרטיס לכל מתרגל/ת -->
+      <div style="flex: 1; min-width: 260px; background-color: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <h4 style="margin: 0; color: #1d4ed8; font-size: 18px;">[שם המתרגל/ת]</h4>
+        <p style="margin: 2px 0 16px 0; font-size: 14px; color: #64748b;">מתרגל/ת</p>
+        <p style="margin: 6px 0; font-size: 15px;"><strong>✉️ דוא"ל:</strong> <a style="color: #1e3a8a; font-weight: bold;" href="mailto:[email]">[email]</a></p>
+        <div style="margin-top: 14px; background-color: #eff6ff; padding: 12px; border-radius: 8px; border-right: 3px solid #93c5fd;">
+          <p style="margin: 0; font-size: 15px;"><strong>🕒 שעות קבלה:</strong> [יום ושעה]</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- חומרי לימוד: כרטיס עם כפתור קישור -->
+  <div style="padding: 32px; border-top: 1px solid #e2e8f0;">
+    <h3 style="color: #1e3a8a; margin: 0 0 24px 0; font-size: 22px; text-align: center;">חומרי לימוד</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+      <div style="flex: 1; min-width: 260px; background-color: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; border-right: 4px solid #1e3a8a; display: flex; flex-direction: column;">
+        <h4 style="margin: 0 0 10px 0; color: #1d4ed8; font-size: 18px;">📘 ספר הקורס</h4>
+        <!-- שם ספר באנגלית: dir="ltr" על הפסקה, ויישור לימין כדי שיישאר בקו עם השאר -->
+        <p dir="ltr" style="margin: 0 0 8px 0; font-size: 15px; line-height: 1.6; text-align: right;">[Authors]<br><em>[Book Title]</em>, [Edition]</p>
+        <p style="margin: 0 0 20px 0; font-size: 14px; color: #64748b;">[זמין בספרייה / באתר]</p>
+        <div style="margin-top: auto;">
+          <a style="display: inline-block; background-color: #1e3a8a; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 10px 20px; border-radius: 8px;" href="[קישור]" target="_blank" rel="noopener">לספר בקטלוג הספרייה ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
