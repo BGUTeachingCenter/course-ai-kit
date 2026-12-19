@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  דוגמה גנרית: שאלה אמריקאית ב-Moodle XML, עם משוב ממוקד לכל מסיח.
+  מבוססת על שאלה שעלתה ונבדקה במודל אמיתי (פיילוט). ייבוא: בנק שאלות ← ייבוא ← Moodle XML.
+-->
+<quiz>
+<question type="category"><category><text>$course$/top/דוגמה - אחוזים</text></category></question>
+<question type="multichoice"><name><text>שינוי באחוזים - ירידה ואז עלייה</text></name><questiontext format="html"><text><![CDATA[<div dir="rtl">מחיר של מוצר היה 100 ₪. המחיר ירד ב-20%, ולאחר מכן עלה ב-20%.<br>מה המחיר הסופי?</div>]]></text></questiontext><generalfeedback format="html"><text></text></generalfeedback><defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden><single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering><showstandardinstruction>0</showstandardinstruction><correctfeedback format="html"><text><![CDATA[<div dir="rtl">נכון!</div>]]></text></correctfeedback><partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback><incorrectfeedback format="html"><text><![CDATA[<div dir="rtl">לא מדויק, קראו את ההסבר ונסו שוב.</div>]]></text></incorrectfeedback><shownumcorrect/>
+<answer fraction="100" format="html"><text><![CDATA[<div dir="rtl">96 ₪</div>]]></text><feedback format="html"><text><![CDATA[<div dir="rtl">נכון. אחרי הירידה: <span dir="ltr">100 · 0.8 = 80</span>. העלייה היא 20% <b>מ-80</b>, ולא מ-100: <span dir="ltr">80 · 1.2 = 96</span>.</div>]]></text></feedback></answer>
+<answer fraction="0" format="html"><text><![CDATA[<div dir="rtl">100 ₪, כי הירידה והעלייה מקזזות זו את זו</div>]]></text><feedback format="html"><text><![CDATA[<div dir="rtl">20% הם לא סכום קבוע: הם תלויים במחיר שממנו מחשבים. הירידה מחושבת מ-100 (20 ₪), והעלייה מ-80 (רק 16 ₪). לכן המחיר לא חוזר ל-100.</div>]]></text></feedback></answer>
+<answer fraction="0" format="html"><text><![CDATA[<div dir="rtl">104 ₪</div>]]></text><feedback format="html"><text><![CDATA[<div dir="rtl">כיוון ההפרש הפוך. העלייה מחושבת ממחיר נמוך יותר (80), ולכן היא קטנה מהירידה. המחיר הסופי נמוך מ-100: <span dir="ltr">80 · 1.2 = 96</span>.</div>]]></text></feedback></answer>
+<answer fraction="0" format="html"><text><![CDATA[<div dir="rtl">80 ₪</div>]]></text><feedback format="html"><text><![CDATA[<div dir="rtl">זה המחיר אחרי הירידה בלבד. נשאר להוסיף את העלייה: 20% מ-80.</div>]]></text></feedback></answer>
+</question>
+</quiz>
