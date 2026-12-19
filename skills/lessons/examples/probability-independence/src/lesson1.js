@@ -5,6 +5,20 @@ window.LOMDA_CHARS = {
   sigma: { name: 'סיגמא, החתול של הדוכן', emoji: '🐈', color: '#efe3f7' }
 };
 
+/* המראה של הלומדה הזו ("דוכן": טחינה, זית, צ'ילי) גובר על העיצוב של הקורס. בלומדה רגילה אין צורך בזה. */
+Lomda.css(`:root{
+  --t-primary:#26305a; --t-on-primary:#fff; --t-accent:#56732a; --t-on-accent:#fff; --t-accent-soft:#f3e7cc;
+  --t-bg:#faf5ea; --t-surface:#fffdf8; --t-ink:#2a221c; --t-muted:#6e6255; --t-line:#e7dcc8;
+  --t-good:#2f7d3a; --t-good-soft:#e3f3e5; --t-bad:#b3261e; --t-bad-soft:#fbe6e4; --t-math:#6a3d9a;
+  --t-font:Rubik,"Segoe UI",Arial,sans-serif; --t-font-head:Rubik,"Segoe UI",Arial,sans-serif;
+  --t-head-size:1.65em; --t-head-weight:700; --t-head-align:start; --t-head-deco:0 solid transparent;
+  --t-kicker-transform:none; --t-kicker-color:#6e6255;
+  --t-radius:16px; --t-shadow:0 3px 0 #e7dcc8; --t-motif:none;
+  --t-top-bg:#26305a; --t-top-ink:#fff; --t-top-border:0 solid transparent;
+  --t-card-border:1px solid #e7dcc8; --t-card-accent:1px solid #e7dcc8; --t-card-pad:24px 30px;
+  --t-btn-radius:12px; --t-btn-bg:#56732a; --t-btn-ink:#fff; --t-btn-border:0 solid transparent;
+}`);
+
 /* ווידג'ט של הלומדה הזו: 100 ימים בשתי קופסאות, האם A ו-B בלתי תלויים? */
 Lomda.css(`
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.95em;color:var(--muted);margin:6px 0}

@@ -9,41 +9,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf5ea; --card:#fffdf8; --ink:#2a221c; --muted:#6e6255; --line:#e7dcc8;
-  --olive:#56732a; --olive-l:#eaf0dc; --chili:#c4351b; --chili-l:#fbe4dd;
-  --tahini:#f3e7cc; --pita:#b98443; --night:#26305a; --night-l:#e3e6f3;
-  --math:#6a3d9a; --math-l:#f1ebfa; --good:#2f7d3a; --good-l:#e3f3e5; --bad:#b3261e; --bad-l:#fbe6e4;
-  --radius:16px;
+  /* העיצוב מגיע מ-course/theme.css (משתני --t-*, shared/themes/). כאן רק מיפוי לשמות הפנימיים, עם ברירת מחדל. */
+  --bg:var(--t-bg,#faf5ea); --card:var(--t-surface,#fffdf8); --ink:var(--t-ink,#2a221c); --muted:var(--t-muted,#6e6255); --line:var(--t-line,#e7dcc8);
+  --night:var(--t-primary,#26305a); --on-night:var(--t-on-primary,#fff);
+  --olive:var(--t-accent,#56732a); --on-olive:var(--t-on-accent,#fff); --olive-l:var(--t-accent-soft,#eaf0dc);
+  --pita:var(--t-accent,#b98443); --tahini:var(--t-accent-soft,#f3e7cc);
+  --chili:var(--t-bad,#c4351b); --chili-l:var(--t-bad-soft,#fbe4dd);
+  --math:var(--t-math,#6a3d9a); --math-l:color-mix(in srgb,var(--math) 8%,var(--card));
+  --good:var(--t-good,#2f7d3a); --good-l:var(--t-good-soft,#e3f3e5); --bad:var(--t-bad,#b3261e); --bad-l:var(--t-bad-soft,#fbe6e4);
+  --radius:var(--t-radius,16px); --r-small:min(var(--radius),12px);
+  --font:var(--t-font,Rubik,"Segoe UI",Arial,sans-serif); --font-head:var(--t-font-head,var(--font));
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Rubik,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7;direction:rtl;min-height:100vh;display:flex;flex-direction:column}
+body{background-color:var(--bg);background-image:var(--t-motif,none);background-size:var(--t-motif-size,auto);background-attachment:fixed;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;direction:rtl;min-height:100vh;display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer;color:inherit}
 button:disabled{cursor:default}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px 16px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{position:sticky;top:0;z-index:5;background:var(--t-top-bg,var(--night));color:var(--t-top-ink,var(--on-night));border-bottom:var(--t-top-border,0 solid transparent);font-family:var(--font-head);padding:10px 16px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .brand{display:flex;gap:10px;align-items:center;font-weight:500}
-.badge{background:var(--pita);color:#fff;border-radius:999px;padding:1px 12px;font-size:.85em;white-space:nowrap}
+.badge{background:var(--pita);color:var(--on-olive);border-radius:999px;padding:1px 12px;font-size:.85em;white-space:nowrap}
 .prog{display:flex;align-items:center;gap:10px;flex:1;min-width:180px;max-width:380px}
-.bar{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#f2b84b;transition:width .35s}
+.bar{flex:1;height:8px;background:color-mix(in srgb,currentColor 20%,transparent);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pita);transition:width .35s}
 .pc{font-size:.85em;opacity:.85;white-space:nowrap}
-.restart{background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:0 10px;font-size:.8em;color:#fff}
+.restart{background:none;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:99px;padding:0 10px;font-size:.8em;color:inherit}
 
 main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:22px 16px 120px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 30px;box-shadow:0 3px 0 var(--line);animation:fade .35s}
-.kicker{font-size:.85em;color:var(--muted);font-weight:500;letter-spacing:.02em}
-h2{margin:.1em 0 .5em;font-size:1.65em;line-height:1.3}
+.card{background:var(--card);border:var(--t-card-border,1px solid var(--line));border-inline-start:var(--t-card-accent,1px solid var(--line));border-radius:var(--radius);padding:var(--t-card-pad,24px 30px);box-shadow:var(--t-shadow,0 3px 0 var(--line));animation:fade .35s}
+.kicker{font-size:.85em;color:var(--t-kicker-color,var(--muted));text-transform:var(--t-kicker-transform,none);font-weight:500;letter-spacing:.02em}
+h2{font-family:var(--font-head);margin:.1em 0 .5em;font-size:var(--t-head-size,1.65em);font-weight:var(--t-head-weight,700);text-align:var(--t-head-align,start);border-bottom:var(--t-head-deco,0 solid transparent);padding-bottom:.1em;line-height:1.3}
 h3{margin:1.2em 0 .3em;font-size:1.15em}
 p{margin:.5em 0}
 ul,ol{padding-inline-start:1.4em;margin:.4em 0}
 li{margin:.2em 0}
 
 /* nav */
-.navbar{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(250,245,234,.97);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
+.navbar{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
 .navbar .hint{font-size:.85em;color:var(--muted);text-align:center;flex:1}
-.btn{background:var(--olive);color:#fff;border:0;border-radius:12px;padding:10px 22px;font-weight:500;white-space:nowrap}
+.btn{background:var(--t-btn-bg,var(--olive));color:var(--t-btn-ink,var(--on-olive));border:var(--t-btn-border,0 solid transparent);border-radius:var(--t-btn-radius,var(--r-small));padding:10px 22px;font-weight:500;white-space:nowrap}
 .btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn:disabled{opacity:.35}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -59,11 +64,11 @@ li{margin:.2em 0}
 /* characters */
 .say{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
 .say .av{font-size:1.9em;line-height:1;flex:none;width:54px;height:54px;border-radius:50%;background:var(--tahini);display:grid;place-items:center}
-.say .bub{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 14px;flex:1}
+.say .bub{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 14px;flex:1}
 .say .who{font-weight:700;font-size:.8em;color:var(--muted);margin-bottom:2px}
 
 /* boxes */
-.box{border-radius:12px;padding:12px 16px;margin:14px 0;border-inline-start:5px solid var(--line);background:#fff}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border-inline-start:5px solid var(--line);background:var(--card)}
 .box-t{font-weight:700;margin-bottom:4px}
 .box.def{background:var(--math-l);border-color:var(--math)}
 .box.tip{background:var(--olive-l);border-color:var(--olive)}
@@ -79,15 +84,15 @@ li{margin:.2em 0}
 .tbl td.c,.tbl th.c{text-align:center}
 .tblwrap{overflow-x:auto}
 .nest{display:flex;flex-direction:column;gap:6px;max-width:520px;margin:14px auto}
-.nest div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
-.formula-card{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;background:#fff}
+.nest div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.formula-card{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;background:var(--card)}
 .formula-card .mblock{margin:6px 0}
 
 /* activities */
-.activity{margin-top:20px;padding:18px;border:2px dashed #dccfb6;border-radius:14px;background:#fff}
+.activity{margin-top:20px;padding:18px;border:2px dashed var(--line);border-radius:14px;background:var(--card)}
 .activity .instr{font-weight:500;margin-bottom:8px}
 .q{font-weight:500;margin:6px 0}
-.opt{display:block;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;transition:border-color .15s,background .15s}
+.opt{display:block;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-small);padding:10px 14px;margin:8px 0;transition:border-color .15s,background .15s}
 .opt:hover:not(:disabled){border-color:var(--olive)}
 .opt.right{background:var(--good-l);border-color:var(--good)}
 .opt.wrong{background:var(--bad-l);border-color:var(--bad)}
@@ -99,14 +104,14 @@ li{margin:.2em 0}
 .row-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
-.chip{font-size:1.6em;min-width:80px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;transition:transform .12s,background .12s}
+.chip{font-size:1.6em;min-width:80px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);transition:transform .12s,background .12s}
 .chip.on{border-color:var(--olive);background:var(--olive-l);transform:translateY(-3px)}
 .setview{text-align:center;font-size:1.2em;margin:8px 0;min-height:1.6em}
 
-.cl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.cl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
 .cl .txt{flex:1 1 260px}
 .cl .btns{display:flex;gap:6px;flex-wrap:wrap}
-.cl .btns button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 14px}
+.cl .btns button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:5px 14px}
 .cl .btns button:hover:not(:disabled){border-color:var(--olive)}
 .cl.ok{background:var(--good-l);border-color:var(--good)}
 .cl.ok .btns button.picked{background:var(--good);color:#fff;border-color:var(--good)}
@@ -116,7 +121,7 @@ li{margin:.2em 0}
 
 .tr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0}
 .tr .txt{flex:1 1 280px}
-.tr select{font-size:1.05em;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);min-width:200px;direction:ltr;font-family:"Cambria Math","Times New Roman",serif;color:var(--math);background:#fff}
+.tr select{font-size:1.05em;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);min-width:200px;direction:ltr;font-family:"Cambria Math","Times New Roman",serif;color:var(--math);background:var(--card)}
 .tr.ok{background:var(--good-l);border-color:var(--good)}
 .tr.no{background:var(--bad-l);border-color:var(--bad)}
 .tr .ex{flex-basis:100%;font-size:.93em}
@@ -156,13 +161,39 @@ input[type=range]{width:100%;accent-color:var(--olive)}
   .btn{padding:10px 16px}
 }
 .defs{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center;margin:14px 0;font-size:1.05em}
-.m bdi{font-family:Rubik,Arial,sans-serif;font-size:.9em}
+.m bdi{font-family:var(--font);font-size:.9em}
 .tbl.rules tr.yes td,.tbl.rules tr.yes th{background:var(--good-l)}
 .tbl.rules tr.yes th{color:var(--good)}
 .tbl.rules tr.no td,.tbl.rules tr.no th{background:var(--bad-l)}
 .tbl.rules tr.no th{color:var(--bad)}
 .tbl.rules tr.no .m{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
 
+</style>
+<style id="course-theme">
+/* עיצוב הקורס: עדיין לא נבחר. זו ברירת המחדל (אקדמי נקי). הסוכן יציע כיוונים לבחירה: shared/themes/README.md */
+/* כיוון עיצובי: אקדמי נקי
+   פס עליון כהה, כרטיסים לבנים עם מסגרת דקה, כפתורים מלאים. ניטרלי, מתאים לכל תחום.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #1e3a5f; --t-on-primary: #ffffff;
+  --t-accent: #1d4ed8; --t-on-accent: #ffffff; --t-accent-soft: #e8eefc;
+  --t-bg: #f6f8fb; --t-surface: #ffffff; --t-ink: #1f2937; --t-muted: #5b6472; --t-line: #dde3ea;
+  --t-good: #166534; --t-good-soft: #e6f4ea; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #4338ca;
+  /* טיפוגרפיה */
+  --t-font: 'Assistant', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Assistant', 'Assistant', Arial, sans-serif;
+  --t-head-size: 1.5em; --t-head-weight: 700; --t-head-align: start; --t-head-deco: 0 solid transparent;
+  --t-kicker-transform: none; --t-kicker-color: #5b6472;
+  /* מבנה */
+  --t-radius: 8px; --t-shadow: 0 1px 3px rgba(15,23,42,.08);
+  --t-top-bg: #1e3a5f; --t-top-ink: #ffffff; --t-top-border: 0 solid transparent;
+  --t-card-border: 1px solid #dde3ea; --t-card-accent: 1px solid #dde3ea; --t-card-pad: 18px 22px;
+  --t-btn-radius: 6px; --t-btn-bg: #1d4ed8; --t-btn-ink: #ffffff; --t-btn-border: 1px solid #1d4ed8;
+  /* רקע */
+  --t-motif: none; --t-motif-size: auto;
+}
 </style>
 </head>
 <body>
@@ -634,6 +665,20 @@ window.LOMDA_CHARS = {
   noa:   { name: 'נועה, סטודנטית לחקר ביצועים', emoji: '👩🏽‍🎓', color: 'var(--olive-l)', bubble: '#fbfdf6' },
   sigma: { name: 'סיגמא, החתול של הדוכן', emoji: '🐈', color: '#efe3f7' }
 };
+
+/* המראה של הלומדה הזו ("דוכן": טחינה, זית, צ'ילי) גובר על העיצוב של הקורס. בלומדה רגילה אין צורך בזה. */
+Lomda.css(`:root{
+  --t-primary:#26305a; --t-on-primary:#fff; --t-accent:#56732a; --t-on-accent:#fff; --t-accent-soft:#f3e7cc;
+  --t-bg:#faf5ea; --t-surface:#fffdf8; --t-ink:#2a221c; --t-muted:#6e6255; --t-line:#e7dcc8;
+  --t-good:#2f7d3a; --t-good-soft:#e3f3e5; --t-bad:#b3261e; --t-bad-soft:#fbe6e4; --t-math:#6a3d9a;
+  --t-font:Rubik,"Segoe UI",Arial,sans-serif; --t-font-head:Rubik,"Segoe UI",Arial,sans-serif;
+  --t-head-size:1.65em; --t-head-weight:700; --t-head-align:start; --t-head-deco:0 solid transparent;
+  --t-kicker-transform:none; --t-kicker-color:#6e6255;
+  --t-radius:16px; --t-shadow:0 3px 0 #e7dcc8; --t-motif:none;
+  --t-top-bg:#26305a; --t-top-ink:#fff; --t-top-border:0 solid transparent;
+  --t-card-border:1px solid #e7dcc8; --t-card-accent:1px solid #e7dcc8; --t-card-pad:24px 30px;
+  --t-btn-radius:12px; --t-btn-bg:#56732a; --t-btn-ink:#fff; --t-btn-border:0 solid transparent;
+}`);
 
 /* ווידג'ט של הלומדה הזו: 100 ימים בשתי קופסאות, האם A ו-B בלתי תלויים? */
 Lomda.css(`

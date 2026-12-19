@@ -1,0 +1,23 @@
+/* כיוון עיצובי: צבעוני ומשחקי
+   מסגרות שחורות עבות, צל "מודבק", כותרות גדולות ועבות, רקע מנוקד. לשנה א' ולנושאים שמפחידים.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #6d28d9; --t-on-primary: #ffffff;
+  --t-accent: #be185d; --t-on-accent: #ffffff; --t-accent-soft: #fde68a;
+  --t-bg: #f5f0ff; --t-surface: #ffffff; --t-ink: #1e1035; --t-muted: #4c3d6b; --t-line: #1e1035;
+  --t-good: #166534; --t-good-soft: #e6f4ea; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #6d28d9;
+  /* טיפוגרפיה */
+  --t-font: 'Rubik', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Secular One', 'Rubik', Arial, sans-serif;
+  --t-head-size: 1.8em; --t-head-weight: 400; --t-head-align: start; --t-head-deco: 0 solid transparent;
+  --t-kicker-transform: none; --t-kicker-color: #be185d;
+  /* מבנה */
+  --t-radius: 16px; --t-shadow: 5px 5px 0 #1e1035;
+  --t-top-bg: #fde68a; --t-top-ink: #1e1035; --t-top-border: 3px solid #1e1035;
+  --t-card-border: 3px solid #1e1035; --t-card-accent: 3px solid #1e1035; --t-card-pad: 18px 20px;
+  --t-btn-radius: 999px; --t-btn-bg: #be185d; --t-btn-ink: #ffffff; --t-btn-border: 3px solid #1e1035;
+  /* רקע */
+  --t-motif: radial-gradient(rgba(109,40,217,.16) 2.5px,transparent 2.5px); --t-motif-size: 24px 24px;
+}

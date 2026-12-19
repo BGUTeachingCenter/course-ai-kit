@@ -1,0 +1,23 @@
+/* כיוון עיצובי: שרטוט טכני
+   רקע כחול כהה עם רשת לבנה, קווים מקווקווים, פינות חדות, הדגשה בכתום. להנדסה, אדריכלות ומחשבים.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #0a2350; --t-on-primary: #ffffff;
+  --t-accent: #fbbf24; --t-on-accent: #0a2350; --t-accent-soft: #163a73;
+  --t-bg: #0d2b5e; --t-surface: #10336d; --t-ink: #eaf1ff; --t-muted: #b4c6e8; --t-line: #5d7fb8;
+  --t-good: #86efac; --t-good-soft: #123f3a; --t-bad: #fca5a5; --t-bad-soft: #4a1d33;
+  --t-math: #fde68a;
+  /* טיפוגרפיה */
+  --t-font: 'Heebo', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Heebo', 'Heebo', Arial, sans-serif;
+  --t-head-size: 1.35em; --t-head-weight: 800; --t-head-align: start; --t-head-deco: 2px solid #fbbf24;
+  --t-kicker-transform: uppercase; --t-kicker-color: #fbbf24;
+  /* מבנה */
+  --t-radius: 0px; --t-shadow: none;
+  --t-top-bg: #0a2350; --t-top-ink: #ffffff; --t-top-border: 2px solid #fbbf24;
+  --t-card-border: 1.5px dashed #5d7fb8; --t-card-accent: 1.5px dashed #5d7fb8; --t-card-pad: 16px 20px;
+  --t-btn-radius: 0px; --t-btn-bg: transparent; --t-btn-ink: #fbbf24; --t-btn-border: 2px solid #fbbf24;
+  /* רקע */
+  --t-motif: linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); --t-motif-size: 12px 12px,12px 12px,60px 60px,60px 60px;
+}

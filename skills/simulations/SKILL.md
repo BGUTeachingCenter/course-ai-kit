@@ -34,7 +34,7 @@ description: Build an interactive single-file HTML simulation that demonstrates 
 - קובץ HTML אחד: `materials/simulations/<topic>.html`. מתחילים מ-`shared/interactive/starter.html`.
 - פריסה: כותרת ושאלה ← סרגל כלים (חזרה לדוגמה, הסתרה) ← תרשים + פקדים זה לצד זה (בטלפון זה מתחת לזה) ← ניבוי ← טבלה, משוואה ומשוב.
 - תרשים ב-SVG (לא canvas), כדי שיהיה חד בכל גודל ונגיש (`aria-label`).
-- צבעים: לפי `course/COURSE.md`; לפחות צבע אחד קבוע לכל גודל (למשל כניסה כחול, יציאה כתום) ואותו צבע בתרשים, בטבלה ובמשוואה.
+- צבעים: מ-`course/theme.css` דרך המשתנים (`var(--accent)`, ב-SVG `style="fill:..."`), ובסוף `python3 shared/themes/apply_theme.py <file.html>`; לפחות צבע אחד קבוע לכל גודל (למשל כניסה כחול, יציאה כתום) ואותו צבע בתרשים, בטבלה ובמשוואה.
 - כמה סימולציות לאותו קורס: אותו עיצוב ואותם רכיבים, כדי שהסטודנטים לא ילמדו ממשק חדש כל פעם.
 
 ## בדיקות לפני מסירה

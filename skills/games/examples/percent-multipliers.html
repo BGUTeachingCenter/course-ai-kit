@@ -16,12 +16,15 @@
 body{margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root{
-  --paper:#f7f9fd; --grid:rgba(60,100,190,.07); --card:#ffffff; --ink:#1b2340; --muted:#5f6888; --line:#d5dbea;
-  --accent:#2747c9; --accent-soft:#e8ecfb; --on-accent:#ffffff;
-  --ok:#1d7f47; --ok-soft:#e2f3e8; --bad:#c2362e; --bad-soft:#fbeae8;
+  /* מצב בהיר: מ-course/theme.css (shared/themes/apply_theme.py). מצב כהה: לוח הגיר של המשחק, למטה. */
+  --paper:var(--t-bg,#f7f9fd); --grid:rgba(60,100,190,.07); --card:var(--t-surface,#ffffff); --ink:var(--t-ink,#1b2340); --muted:var(--t-muted,#5f6888); --line:var(--t-line,#d5dbea);
+  --accent:var(--t-accent,#2747c9); --accent-soft:var(--t-accent-soft,#e8ecfb); --on-accent:var(--t-on-accent,#ffffff);
+  --ok:var(--t-good,#1d7f47); --ok-soft:var(--t-good-soft,#e2f3e8); --bad:var(--t-bad,#c2362e); --bad-soft:var(--t-bad-soft,#fbeae8);
+  --motif:var(--t-motif,linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)); --motif-size:var(--t-motif-size,24px 24px);
+  --radius:var(--t-radius,16px); --btn-radius:var(--t-btn-radius,10px); --card-border:var(--t-card-border,1px solid var(--line)); --shadow:var(--t-shadow,none);
   --f1:#b8700a; --f2:#0d8577; --f3:#5b45c9; --f4:#c03565;
-  --display:"Playpen Sans Hebrew","Assistant",system-ui,sans-serif;
-  --body:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;
+  --display:var(--t-font-head,"Playpen Sans Hebrew","Assistant",system-ui,sans-serif);
+  --body:var(--t-font,"Assistant",system-ui,"Segoe UI",Arial,sans-serif);
   --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -29,16 +32,18 @@ body{margin:0}
   --accent:#f2cf62; --accent-soft:rgba(242,207,98,.13); --on-accent:#1b231f;
   --ok:#73d39c; --ok-soft:rgba(115,211,156,.13); --bad:#ff8f84; --bad-soft:rgba(255,143,132,.13);
   --f1:#f0bb5a; --f2:#55d0c0; --f3:#ab9bff; --f4:#ff8fb1;
+  --motif:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); --motif-size:24px 24px; --card-border:1px solid var(--line); --shadow:none;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#18231f; --grid:rgba(255,255,255,.035); --card:#1f2c28; --ink:#eef2ea; --muted:#a3b2aa; --line:#364740;
   --accent:#f2cf62; --accent-soft:rgba(242,207,98,.13); --on-accent:#1b231f;
   --ok:#73d39c; --ok-soft:rgba(115,211,156,.13); --bad:#ff8f84; --bad-soft:rgba(255,143,132,.13);
   --f1:#f0bb5a; --f2:#55d0c0; --f3:#ab9bff; --f4:#ff8fb1;
+  --motif:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); --motif-size:24px 24px; --card-border:1px solid var(--line); --shadow:none;
   color-scheme:dark}
 [hidden]{display:none!important}
 html,body{direction:rtl}
-body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+body{background-color:var(--paper);background-image:var(--motif);background-size:var(--motif-size);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
 /* math inside Hebrew: always through M(), which wraps it in <bdi class="m"> */
 .m{font-family:var(--math);font-style:italic;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
@@ -58,7 +63,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .steps button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .steps button[aria-current="step"] .n{background:var(--on-accent);color:var(--accent)}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px}
 .card.win{border-color:var(--ok)}
 .ask{color:var(--muted);font-size:.95rem;margin:0}
 .target{display:flex;justify-content:center;font-family:var(--math);font-size:2rem;padding:4px 0}
@@ -68,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .chip.ok{border-color:var(--ok);background:var(--ok-soft)}
 .chip.no{border-color:var(--bad);background:var(--bad-soft)}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.btn{border:0;border-radius:10px;padding:10px 20px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer;min-height:44px;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center}
+.btn{border:0;border-radius:var(--btn-radius);padding:10px 20px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer;min-height:44px;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn.wa{background:#1fa855;color:#fff}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:.95rem}

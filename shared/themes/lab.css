@@ -1,0 +1,23 @@
+/* כיוון עיצובי: מחברת מעבדה
+   דף משובץ, בלי פס עליון צבעוני, פס טורקיז בצד הכרטיס, כפתורים במסגרת. למדעים ולהנדסה.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #0f766e; --t-on-primary: #ffffff;
+  --t-accent: #0f766e; --t-on-accent: #ffffff; --t-accent-soft: #ccfbf1;
+  --t-bg: #f4fbf9; --t-surface: #ffffff; --t-ink: #134e4a; --t-muted: #4b6563; --t-line: #b7e4dc;
+  --t-good: #166534; --t-good-soft: #e6f4ea; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #0e4f8a;
+  /* טיפוגרפיה */
+  --t-font: 'Rubik', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Rubik', 'Rubik', Arial, sans-serif;
+  --t-head-size: 1.45em; --t-head-weight: 500; --t-head-align: start; --t-head-deco: 0 solid transparent;
+  --t-kicker-transform: none; --t-kicker-color: #0f766e;
+  /* מבנה */
+  --t-radius: 4px; --t-shadow: none;
+  --t-top-bg: #ffffff; --t-top-ink: #0f766e; --t-top-border: 3px double #0f766e;
+  --t-card-border: 1px solid #b7e4dc; --t-card-accent: 6px solid #0f766e; --t-card-pad: 16px 20px;
+  --t-btn-radius: 3px; --t-btn-bg: #ffffff; --t-btn-ink: #0f766e; --t-btn-border: 2px solid #0f766e;
+  /* רקע */
+  --t-motif: linear-gradient(rgba(15,118,110,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(15,118,110,.09) 1px,transparent 1px); --t-motif-size: 22px 22px;
+}

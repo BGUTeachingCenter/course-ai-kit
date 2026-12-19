@@ -1,0 +1,23 @@
+/* כיוון עיצובי: חם ורך
+   פס עליון בהיר, כרטיסים מעוגלים מאוד עם צל רך, כותרות במרכז, כפתורי גלולה. למדעי החברה, חינוך ובריאות.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #9a3412; --t-on-primary: #ffffff;
+  --t-accent: #c2410c; --t-on-accent: #ffffff; --t-accent-soft: #ffedd5;
+  --t-bg: #fdf3e7; --t-surface: #fffdf9; --t-ink: #3b2416; --t-muted: #6f5646; --t-line: #f1dcc6;
+  --t-good: #3f6212; --t-good-soft: #ecf5dc; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #7c2d12;
+  /* טיפוגרפיה */
+  --t-font: 'Rubik', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Rubik', 'Rubik', Arial, sans-serif;
+  --t-head-size: 1.6em; --t-head-weight: 700; --t-head-align: center; --t-head-deco: 0 solid transparent;
+  --t-kicker-transform: none; --t-kicker-color: #c2410c;
+  /* מבנה */
+  --t-radius: 24px; --t-shadow: 0 10px 30px rgba(154,52,18,.12);
+  --t-top-bg: #fffdf9; --t-top-ink: #9a3412; --t-top-border: 0 solid transparent;
+  --t-card-border: 0 solid transparent; --t-card-accent: 0 solid transparent; --t-card-pad: 26px 28px;
+  --t-btn-radius: 999px; --t-btn-bg: #c2410c; --t-btn-ink: #ffffff; --t-btn-border: 0 solid transparent;
+  /* רקע */
+  --t-motif: none; --t-motif-size: auto;
+}

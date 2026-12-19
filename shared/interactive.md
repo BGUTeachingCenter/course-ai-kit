@@ -16,6 +16,7 @@
 - **קובץ HTML אחד**, עם ה-CSS וה-JavaScript בתוכו. בלי שלב בנייה ובלי frameworks. כך אפשר להעלות אותו כמו שהוא למודל, לשלוח במייל או לפתוח מהמחשב.
   - חריג: כמה תוצרים באותו אתר או ספר יכולים לחלוק קובץ CSS משותף. אז מעלים אותם יחד.
 - התחל מ-`shared/interactive/starter.html`: יש בו את כל מה שבסעיף הזה.
+- **עיצוב:** צבעים ופונטים רק דרך המשתנים שבקובץ (`var(--accent)`; ב-SVG `style="fill:var(--accent)"`). בסוף: `python3 shared/themes/apply_theme.py <file.html>` מכניס את עיצוב הקורס (`course/theme.css`). פרטים: `shared/themes/README.md`.
 - `<html lang="he" dir="rtl">` ו-`<meta name="viewport" content="width=device-width, initial-scale=1">`.
 - עיצוב, נגישות וטלפון: לפי `shared/style.md`. בנוסף:
   - כל `<svg>` עם `role="img"` ו-`aria-label` שמתאר מה רואים.

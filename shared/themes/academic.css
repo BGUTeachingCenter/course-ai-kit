@@ -1,0 +1,23 @@
+/* כיוון עיצובי: אקדמי נקי
+   פס עליון כהה, כרטיסים לבנים עם מסגרת דקה, כפתורים מלאים. ניטרלי, מתאים לכל תחום.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #1e3a5f; --t-on-primary: #ffffff;
+  --t-accent: #1d4ed8; --t-on-accent: #ffffff; --t-accent-soft: #e8eefc;
+  --t-bg: #f6f8fb; --t-surface: #ffffff; --t-ink: #1f2937; --t-muted: #5b6472; --t-line: #dde3ea;
+  --t-good: #166534; --t-good-soft: #e6f4ea; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #4338ca;
+  /* טיפוגרפיה */
+  --t-font: 'Assistant', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Assistant', 'Assistant', Arial, sans-serif;
+  --t-head-size: 1.5em; --t-head-weight: 700; --t-head-align: start; --t-head-deco: 0 solid transparent;
+  --t-kicker-transform: none; --t-kicker-color: #5b6472;
+  /* מבנה */
+  --t-radius: 8px; --t-shadow: 0 1px 3px rgba(15,23,42,.08);
+  --t-top-bg: #1e3a5f; --t-top-ink: #ffffff; --t-top-border: 0 solid transparent;
+  --t-card-border: 1px solid #dde3ea; --t-card-accent: 1px solid #dde3ea; --t-card-pad: 18px 22px;
+  --t-btn-radius: 6px; --t-btn-bg: #1d4ed8; --t-btn-ink: #ffffff; --t-btn-border: 1px solid #1d4ed8;
+  /* רקע */
+  --t-motif: none; --t-motif-size: auto;
+}

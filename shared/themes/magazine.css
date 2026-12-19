@@ -1,0 +1,23 @@
+/* כיוון עיצובי: מגזין
+   בלי קופסאות: טקסט פתוח, כותרות גדולות בסריף עם קו מתחת, פס עליון לבן עם קו שחור עבה. למדעי הרוח, תקשורת ומשפטים.
+   משתנים לפי תפקיד, משותפים לכל התוצרים (shared/themes/README.md). */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap');
+:root {
+  /* צבעים */
+  --t-primary: #111827; --t-on-primary: #ffffff;
+  --t-accent: #b91c1c; --t-on-accent: #ffffff; --t-accent-soft: #fdecec;
+  --t-bg: #ffffff; --t-surface: #ffffff; --t-ink: #111827; --t-muted: #57534e; --t-line: #d6d3d1;
+  --t-good: #166534; --t-good-soft: #e6f4ea; --t-bad: #b42318; --t-bad-soft: #fdecea;
+  --t-math: #1f2937;
+  /* טיפוגרפיה */
+  --t-font: 'Assistant', 'Segoe UI', Arial, sans-serif; --t-font-head: 'Frank Ruhl Libre', 'Assistant', Arial, sans-serif;
+  --t-head-size: 2.1em; --t-head-weight: 900; --t-head-align: start; --t-head-deco: 1px solid #111827;
+  --t-kicker-transform: uppercase; --t-kicker-color: #b91c1c;
+  /* מבנה */
+  --t-radius: 0px; --t-shadow: none;
+  --t-top-bg: #ffffff; --t-top-ink: #111827; --t-top-border: 6px solid #111827;
+  --t-card-border: 0 solid transparent; --t-card-accent: 0 solid transparent; --t-card-pad: 6px 2px;
+  --t-btn-radius: 0px; --t-btn-bg: #111827; --t-btn-ink: #ffffff; --t-btn-border: 0 solid transparent;
+  /* רקע */
+  --t-motif: none; --t-motif-size: auto;
+}

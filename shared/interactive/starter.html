@@ -22,21 +22,26 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <style>
-  /* צבעים: להחליף לפי course/COURSE.md */
+  /* העיצוב מגיע מ-course/theme.css (shared/themes/apply_theme.py מכניס אותו לקובץ). כאן מיפוי וברירת מחדל. */
   :root {
-    --ink: #1e3a5f; --ink-soft: #4a5a6e; --line: #d7dfe9; --soft: #f3f7fc; --card: #fff;
-    --accent: #1e78d6; --accent2: #e07b00; --muted: #8a96a6;
+    --ink: var(--t-ink, #1e3a5f); --ink-soft: var(--t-muted, #4a5a6e); --muted: var(--t-muted, #8a96a6);
+    --line: var(--t-line, #d7dfe9); --soft: var(--t-accent-soft, #f3f7fc); --card: var(--t-surface, #fff);
+    --accent: var(--t-accent, #1e78d6); --accent2: #e07b00;
+    --primary: var(--t-primary, #1e3a5f); --on-primary: var(--t-on-primary, #fff);
+    --good: var(--t-good, #1d6b3f); --good-soft: var(--t-good-soft, #e8f5ec);
+    --bad: var(--t-bad, #a11d1d); --bad-soft: var(--t-bad-soft, #fdeaea);
+    --radius: var(--t-radius, 10px);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #fff; color: var(--ink);
-    font-family: 'Rubik', 'Alef', 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  html, body { margin: 0; background-color: var(--t-bg, #fff); background-image: var(--t-motif, none); background-size: var(--t-motif-size, auto); color: var(--ink);
+    font-family: var(--t-font, 'Rubik', 'Alef', 'Segoe UI', Arial, sans-serif); font-size: 16px; line-height: 1.5; }
   .sim { max-width: 900px; margin: 0 auto; padding: 12px 14px 16px; }
-  .sim h1 { font-size: 1.3rem; margin: 0 0 2px; font-weight: 800; }
+  .sim h1 { font-family: var(--t-font-head, inherit); font-size: calc(var(--t-head-size, 1.5em) * 0.85); font-weight: var(--t-head-weight, 800); border-bottom: var(--t-head-deco, 0 solid transparent); margin: 0 0 2px; }
   .lead { margin: 0 0 12px; color: var(--ink-soft); }
   .row { display: flex; gap: 12px; flex-wrap: wrap; }
   .row > * { flex: 1 1 260px; min-width: 0; }
-  .panel { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+  .panel { background: var(--soft); border: var(--t-card-border, 1px solid var(--line)); border-inline-start: var(--t-card-accent, 1px solid var(--line)); border-radius: var(--radius); box-shadow: var(--t-shadow, none); padding: 10px 12px; }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; }
   .diagram svg { display: block; width: 100%; height: auto; }
   svg text { font-family: inherit; }
   /* פקדים */
@@ -45,23 +50,23 @@
   .ctl output { font-weight: 800; direction: ltr; unicode-bidi: isolate; }
   .ctl input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
   .btn { font: inherit; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--ink); color: var(--ink);
-    background: #fff; border-radius: 8px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+    background: var(--card); border-radius: min(var(--radius), 8px); padding: 8px 14px; min-height: 44px; cursor: pointer; }
   .btn:hover { background: var(--soft); }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .btn.primary { background: var(--t-btn-bg, var(--primary)); color: var(--t-btn-ink, var(--on-primary)); border: var(--t-btn-border, 1px solid var(--primary)); border-radius: var(--t-btn-radius, 8px); }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
   .seg button { border: 0; background: transparent; padding: 8px 14px; min-height: 44px; font: inherit; color: var(--ink); cursor: pointer; }
   .seg button + button { border-inline-start: 1px solid var(--line); }
-  .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .seg button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
   .toolbar .spacer { flex: 1; }
   .chk { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .chk input { width: 18px; height: 18px; accent-color: var(--ink); }
   /* משוב: תמיד גם במילים, לא רק בצבע */
   .status { border-radius: 8px; padding: 8px 12px; font-weight: 600; margin-top: 10px; }
-  .status.ok { background: #e8f5ec; color: #1d6b3f; }
-  .status.info { background: #eaf2fb; color: var(--ink); }
+  .status.ok { background: var(--good-soft); color: var(--good); }
+  .status.info { background: var(--soft); color: var(--ink); }
   .status.warn { background: #fff4e0; color: #8a4b00; }
-  .status.bad { background: #fdeaea; color: #a11d1d; }
+  .status.bad { background: var(--bad-soft); color: var(--bad); }
   /* נוסחאות ומספרים */
   .eq { direction: ltr; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
   .eq .katex { font-size: 1.15em; }
