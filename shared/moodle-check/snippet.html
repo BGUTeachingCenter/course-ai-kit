@@ -1,0 +1,36 @@
+<div dir="rtl" style="font-family: Arial, sans-serif; line-height: 1.6; max-width: 700px;">
+<h3 style="margin-top: 0;">בדיקת יכולות מודל (אפשר למחוק אחרי הבדיקה)</h3>
+<p style="color: #555;">כל שורה אומרת מה אמור להופיע אם היכולת עובדת. ✅ = עובד · ❌ = נחסם.</p>
+
+<!-- 1. inline style -->
+<p style="background: #e8f4ea; border-right: 5px solid #2e7d32; padding: 8px;"><b>1. עיצוב בתוך התגית (inline style):</b> אם השורה הזו על רקע ירוק עם פס בצד, ✅.</p>
+
+<!-- 2. style block -->
+<style>.mc-test-green { color: #2e7d32 !important; font-weight: bold; }</style>
+<p class="mc-test-green"><b>2. בלוק &lt;style&gt;:</b> אם השורה הזו ירוקה, ✅. אם שחורה, ❌.</p>
+
+<!-- 3. script -->
+<p><b>3. JavaScript (&lt;script&gt;):</b> <span id="mc-test-js">❌ לא רץ</span></p>
+<script>document.getElementById('mc-test-js').textContent = '✅ רץ';</script>
+
+<!-- 4. Bootstrap classes -->
+<div class="alert alert-info" role="alert"><b>4. מחלקות של ערכת העיצוב (Bootstrap):</b> אם זו תיבה כחלחלה עם מסגרת, ✅.</div>
+
+<!-- 5. details / summary -->
+<details><summary><b>5. אקורדיון (details):</b> לחצו כאן</summary><p>אם הטקסט הזה נפתח ונסגר בלחיצה, ✅.</p></details>
+
+<!-- 6. MathJax -->
+<p><b>6. נוסחאות (MathJax):</b> אם מופיע שבר מעוצב ולא קוד: \( \frac{a+b}{c^2} \) ✅</p>
+<p>נוסחה בשורה נפרדת: $$ \sum_{i=1}^{n} x_i = \bar{x}\, n $$</p>
+
+<!-- 7. RTL mixed -->
+<p><b>7. עברית מעורבת:</b> הלחץ הוא 101.3 kPa בטמפרטורה של 25 °C (בודקים שהמספרים והיחידות לא קופצים למקום הלא נכון).</p>
+
+<!-- 8. inline SVG -->
+<p><b>8. גרפיקה (SVG):</b> אם יש כאן עיגול כתום, ✅
+<svg width="30" height="30" viewBox="0 0 30 30" role="img" aria-label="עיגול כתום"><circle cx="15" cy="15" r="12" fill="#ef6c00"/></svg></p>
+
+<!-- 9. iframe -->
+<p><b>9. הטמעה (iframe):</b> אם מופיעה מפה קטנה, ✅.</p>
+<iframe title="בדיקת הטמעה" width="300" height="180" style="border: 1px solid #ccc;" src="https://www.openstreetmap.org/export/embed.html?bbox=34.79%2C31.25%2C34.81%2C31.27&amp;layer=mapnik"></iframe>
+</div>
