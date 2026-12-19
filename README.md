@@ -14,7 +14,7 @@
 | `skills/moodle-styled-areas/` | אזורים מעוצבים לדף הקורס במודל |
 | `skills/moodle-quiz/` | בחנים בקובץ שמעלים ישר למודל |
 | `skills/exercises-and-solutions/` | תרגילים ותשובונים |
-| `skills/focus-group/` | מועצת חפירות: סטודנטים מדומים נותנים משוב על חומר |
+| `skills/focus-group/` | מועצת חפירות: 12 סטודנטים מדומים עם אופי מוגדר נותנים משוב על חומר |
 
 התוצרים נשמרים ב-`materials/`.
 
