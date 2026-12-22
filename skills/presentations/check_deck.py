@@ -63,7 +63,7 @@ def main(path):
                 if not d or d.endswith((".png", ".jpg", ".jpeg", ".gif", ".emf", ".wmf", ".svg")):
                     no_alt += 1
         notes = ""
-        if slide.has_notes_slide:
+        if slide.has_notes_slide and slide.notes_slide.notes_text_frame is not None:
             notes = slide.notes_slide.notes_text_frame.text.strip()
         flags = []
         if words > MAX_WORDS:
