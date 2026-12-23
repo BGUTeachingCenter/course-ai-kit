@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "אם השתמשת בתבנית או בנית עליה, אנא תנ/י קרדיט כך:"
+title: "course-ai-kit: תבנית לבניית חומרי הוראה עם AI"
+type: software
+authors:
+  - name: "היחידה לקידום איכות ההוראה והלמידה, אוניברסיטת בן-גוריון בנגב"
+repository-code: "https://github.com/BGUTeachingCenter/course-ai-kit"
+url: "https://teachingcenter.bgu.ac.il/course-ai-kit/"
+license: CC-BY-4.0
+date-released: "2026-12-23"
